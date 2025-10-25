@@ -1,0 +1,257 @@
+<!-- 1 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Name Validation</h3>
+<input type="text" id="name" placeholder="Enter your name">
+<button onclick="checkAlpha()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkAlpha() {
+  var name = document.getElementById("name").value;
+  var letters = /^[A-Za-z]+$/; 
+
+  if (name.match(letters))
+    document.getElementById("msg").innerHTML = "Valid name!";
+  else
+    document.getElementById("msg").innerHTML = "Only alphabets allowed!";
+}
+</script>
+</body>
+</html>
+
+<!-- 2 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Number Validation</h3>
+<input type="text" id="num" placeholder="Enter number">
+<button onclick="checkNum()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkNum() {
+  var val = document.getElementById("num").value;
+  var numbers = /^[0-9]+$/; // only digits
+
+  if (val.match(numbers))
+    document.getElementById("msg").innerHTML = "Valid number!";
+  else
+    document.getElementById("msg").innerHTML = "Only numbers allowed!";
+}
+</script>
+</body>
+</html>
+
+<!-- 3 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>CheckBox Validation</h3>
+<input type="checkbox" name="hobby" value="Reading">Reading
+<input type="checkbox" name="hobby" value="Music">Music
+<input type="checkbox" name="hobby" value="Sports">Sports
+<br><br>
+<button onclick="checkHobby()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkHobby() {
+  var checkboxes = document.getElementsByName("hobby");
+  var selected = false;
+
+  for (var i = 0; i < checkboxes.length; i++) {
+    if (checkboxes[i].checked)
+      selected = true;
+  }
+
+  if (selected)
+    document.getElementById("msg").innerHTML = "Thank you!";
+  else
+    document.getElementById("msg").innerHTML = "Select at least one option!";
+}
+</script>
+</body>
+</html>
+
+<!-- 4 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Email Validation</h3>
+<input type="text" id="email" placeholder="Enter email">
+<button onclick="checkEmail()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkEmail() {
+  var mail = document.getElementById("email").value;
+  var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (mail.match(pattern))
+    document.getElementById("msg").innerHTML = "Valid Email!";
+  else
+    document.getElementById("msg").innerHTML = "Invalid Email Format!";
+}
+</script>
+</body>
+</html>
+
+<!-- 5 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Password Validation</h3>
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="checkPass()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkPass() {
+  var p = document.getElementById("pass").value;
+  var pattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+
+  if (p.match(pattern))
+    document.getElementById("msg").innerHTML = "Strong password!";
+  else
+    document.getElementById("msg").innerHTML = "Password must be ≥8 chars, include a number & special symbol.";
+}
+</script>
+</body>
+</html>
+
+<!-- 6 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Date Format Validation</h3>
+<input type="text" id="date" placeholder="Enter date dd/mm/yyyy">
+<button onclick="checkDate()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkDate() {
+  var d = document.getElementById("date").value;
+  var pattern = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[012])\/\d{4}$/;
+
+  if (d.match(pattern))
+    document.getElementById("msg").innerHTML = "Valid date!";
+  else
+    document.getElementById("msg").innerHTML = "Invalid date format!";
+}
+</script>
+</body>
+</html>
+
+<!-- 7 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Radio Button Validation</h3>
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+<br><br>
+<button onclick="checkGender()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkGender() {
+  var radios = document.getElementsByName("gender");
+  var selected = false;
+
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].checked)
+      selected = true;
+  }
+
+  if (selected)
+    document.getElementById("msg").innerHTML = "Option selected!";
+  else
+    document.getElementById("msg").innerHTML = "Please select a gender!";
+}
+</script>
+</body>
+</html>
+
+<!-- 8 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Phone Number Validation</h3>
+<input type="text" id="phone" placeholder="Enter 10-digit phone number">
+<button onclick="checkPhone()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkPhone() {
+  var ph = document.getElementById("phone").value;
+  var pattern = /^[0-9]{10}$/;
+
+  if (ph.match(pattern))
+    document.getElementById("msg").innerHTML = "Valid Phone Number!";
+  else
+    document.getElementById("msg").innerHTML = "Enter a valid 10-digit number!";
+}
+</script>
+</body>
+</html>
+
+<!-- 9 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Dropdown Validation</h3>
+<select id="fruits">
+  <option value="">--Select--</option>
+  <option>Apple</option>
+  <option>Mango</option>
+  <option>Banana</option>
+</select>
+<button onclick="checkFruits()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkFruits() {
+  var f = document.getElementById("fruits").value;
+
+  if (f == "")
+    document.getElementById("msg").innerHTML = "Please select fruit which u like!";
+  else
+    document.getElementById("msg").innerHTML = "You selected: " + f;
+}
+</script>
+</body>
+</html>
+
+<!-- 10 -->
+<!DOCTYPE html>
+<html>
+<body>
+<h3>URL Validation</h3>
+<input type="text" id="url" placeholder="Enter URL (https://example.com)">
+<button onclick="checkURL()">Submit</button>
+<p id="msg"></p>
+
+<script>
+function checkURL() {
+  var u = document.getElementById("url").value;
+  var pattern = /^(https?:\/\/)[\w.-]+\.[a-z]{2,}$/i;
+
+  if (u.match(pattern))
+    document.getElementById("msg").innerHTML = "Valid URL!";
+  else
+    document.getElementById("msg").innerHTML = "Invalid URL format!";
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
